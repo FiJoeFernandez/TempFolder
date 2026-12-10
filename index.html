@@ -3,33 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>21 card table</title>
+<title>Project 102 On Game</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--felt:#0f4a35;--felt2:#0b3a29;--ink:#f3efe4;--mute:#b9c9bf;--brass:#e0b54a;--ivory:#fbf8f1;--red:#c8102e;--blk:#15171a}
+:root{color-scheme:light;--bg1:#fffae6;--bg2:#fbf1c9;--bg3:#f6e6a8;--ink:#2a2410;--mute:#6d6447;--gold:#e9b23a;--deep:#2a2410;--hi:#fff3c4;--ivory:#ffffff;--red:#c8102e;--blk:#15171a;--line:rgba(110,85,10,.16)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 80% at 50% 0%,#17644a 0%,var(--felt) 45%,var(--felt2) 100%) fixed}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 80% at 50% 0%,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%) fixed}
 h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,7vw,44px)}h2{font-size:24px}
-.wrap{max-width:720px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+h1{font-size:clamp(28px,6.5vw,40px);display:flex;align-items:center;gap:10px}h2{font-size:24px}
+.logo{width:42px;height:42px;flex:none;border-radius:12px;background:var(--deep);display:grid;place-items:center;box-shadow:0 4px 10px rgba(80,60,0,.25)}
+.wrap{max-width:720px;margin:0 auto;padding:14px max(4vw,14px) 60px}
 .mute{color:var(--mute)}.small{font-size:13px}
-button,.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--brass);color:#1d1606;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent}
-button.ghost,.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(243,239,228,.45)}
+button,.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--gold);color:var(--deep);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 0 rgba(120,80,0,.25)}
+button.ghost,.btn.ghost{background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(42,36,16,.35)}
 button.big{min-height:60px;font-size:19px;flex:1 1 160px}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
-input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:var(--ink);width:100%}
-.panel{background:rgba(4,30,21,.55);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-top:14px}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #2a2410;outline-offset:2px}
+input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(42,36,16,.25);background:#fff;color:var(--ink);width:100%}
+.panel{background:rgba(255,255,255,.62);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 6px 18px rgba(120,90,0,.08)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .hidden{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.3);font-size:13px;white-space:nowrap}
-.chip.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5fe08f;margin-right:6px}
-.chip.off::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff8a8a;margin-right:6px}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(42,36,16,.08);font-size:13px;white-space:nowrap}
+.chip.on::before,.chip.off::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-right:6px}
+.chip.off::before{background:#d9534f}
+/* game bar: code, clock, idle countdown, refresh */
+.gbar{position:sticky;top:0;z-index:5;margin:0 calc(-1*max(4vw,14px)) 10px;padding:8px max(4vw,14px);background:var(--deep);color:var(--hi);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+.gbar b{font:700 17px Inter,sans-serif;letter-spacing:.5px;white-space:nowrap}
+.gbar .t{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.gbar .warn{color:#ffb0a8}
+.gbar button{min-height:40px;padding:6px 14px;font-size:15px;background:var(--gold);color:var(--deep);box-shadow:none}
 /* cards */
 .hand{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.card{width:46px;height:66px;border-radius:7px;background:var(--ivory);color:var(--blk);position:relative;box-shadow:0 2px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.3);font-weight:700;flex:none}
+.card{width:46px;height:66px;border-radius:7px;background:var(--ivory);color:var(--blk);position:relative;border:1px solid #e4d8ae;box-shadow:0 2px 0 rgba(90,60,0,.18),0 6px 14px rgba(90,60,0,.18);font-weight:700;flex:none}
 .card.red{color:var(--red)}
 .card .r{position:absolute;top:4px;left:5px;font-size:14px;line-height:1}
 .card .s{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}
@@ -48,35 +55,61 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 .stepper output{font:400 40px "DM Serif Display",serif;min-width:48px;text-align:center}
 @media(max-width:560px){.seat-in{grid-template-columns:minmax(0,1fr)}.seat-in span{margin-top:6px}}
 /* table rows */
-.seat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
+.seat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-top:1px solid var(--line)}
 .seat:first-child{border-top:0}
-.seat.now{background:linear-gradient(90deg,rgba(224,181,74,.16),transparent);margin:0 -18px;padding:14px 18px}
+.seat.now{background:linear-gradient(90deg,rgba(233,178,58,.28),transparent);margin:0 -18px;padding:14px 18px}
 .nm{font-weight:700}
-.st{font-size:13px;white-space:nowrap;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.25)}
-.st.bust{color:#ff9a9a}.st.stood{color:var(--mute)}.st.turn{color:#1d1606;background:var(--brass)}
-.ask{background:#ffe08a;color:#1d1606;border-radius:12px;padding:10px 14px;font-weight:700;animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,224,138,.25)}}
+.st{font-size:13px;white-space:nowrap;padding:2px 8px;border-radius:999px;background:rgba(42,36,16,.08)}
+.st.bust{color:#b3261e}.st.stood{color:var(--mute)}.st.turn{color:var(--hi);background:var(--deep)}
+.ask{background:var(--deep);color:var(--hi);border-radius:12px;padding:10px 14px;font-weight:700;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(233,178,58,.45)}}
 .who{font:400 30px "DM Serif Display",serif;line-height:1.1}
 .tot{font:400 56px "DM Serif Display",serif;line-height:1}
-.banner{font:400 clamp(28px,6vw,40px) "DM Serif Display",serif;color:var(--brass)}
-.win{color:var(--brass)}
-.res{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1606;color:#ffe08a;padding:10px 16px;border-radius:12px;z-index:9;max-width:90vw}
+.banner{font:400 clamp(28px,6vw,40px) "DM Serif Display",serif;color:#8a5a00}
+.win{color:#8a5a00}
+.res{padding:12px 0;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:var(--hi);padding:10px 16px;border-radius:12px;z-index:9;max-width:90vw}
+.notice{background:var(--deep);color:var(--hi);border-radius:14px;padding:14px 16px;margin-top:14px}
 #player{text-align:center}
+.gstate{font:700 20px Inter,sans-serif}
+.gstate::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:#e9b23a;vertical-align:1px}
+.gstate.live::before{background:#1f9d55}.gstate.done::before{background:#8a5a00}.gstate.wait::before{background:#a39a7c}.gstate.ended::before{background:#b3261e}
+#boot{display:block}
 #player .seat{text-align:left}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+// Shows a readable message instead of a blank screen if the game can't start on this phone.
+window.onerror = function (msg, src, line) {
+  var b = document.getElementById("boot");
+  if (!b) return;
+  b.style.display = "block";
+  b.innerHTML = "<b>The game couldn't start on this phone.</b><br>Please send the dealer a screenshot of this message.<br><br><span class='small'>" +
+    String(msg).replace(/</g, "&lt;") + " (line " + line + ")<br>" + navigator.userAgent.replace(/</g, "&lt;") + "</span>";
+};
+setTimeout(function () {
+  if (window.__started) return;
+  var b = document.getElementById("boot");
+  if (b && b.innerHTML.indexOf("couldn't") < 0) {
+    b.innerHTML = "<b>The game is taking too long to start.</b><br>Try closing this tab and opening the link again. If it still doesn't work, update the phone's iOS, or open the link in Chrome.<br><br><span class='small'>" + navigator.userAgent.replace(/</g, "&lt;") + "</span>";
+  }
+}, 6000);
+</script>
 </head>
 <body>
 <div class="wrap">
+<div class="gbar hidden" id="gbar"><b id="gCode"></b><span class="t" id="gClock"></span><span class="t" id="gIdle"></span><button id="gRefresh">↻ Refresh</button></div>
 <header class="top">
-  <div><h1 id="title">21 card table</h1><div class="mute" id="sub">Dealer's table</div></div>
+  <div><h1><span class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 5.5v13l8.5-6.5zM12.5 5.5v13L21 12z" fill="#e9b23a"/></svg></span><span>Project 102 On Game</span></h1><div class="mute" id="sub">Loading…</div></div>
   <div class="row" id="chips"></div>
 </header>
+<div class="panel" id="boot">Loading the game…</div>
 
 <!-- ============ DEALER: SETUP ============ -->
+<div class="notice hidden" id="notice"></div>
 <section id="setup" class="panel hidden">
   <h2>New game</h2>
+  <p class="mute small">Each game gets its own code when you deal, so other dealers can run their own games at the same time. A game closes by itself after 30 minutes with no activity.</p>
   <p class="mute">You are the dealer and you play too. How many other players?</p>
   <div class="stepper">
     <button class="ghost" id="minus" aria-label="Fewer players">−</button>
@@ -122,6 +155,10 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
 
 <!-- ============ PLAYER ============ -->
 <section id="player" class="hidden">
+  <div class="panel status" id="pStatusBox">
+    <div class="gstate" id="pStatus">Connecting to the game…</div>
+    <div class="mute small" id="pStatusNote">Getting the dealer's cards for you.</div>
+  </div>
   <div class="panel big">
     <div class="mute" id="pRound"></div>
     <div id="pHand"></div>
@@ -130,325 +167,694 @@ input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:
   <div class="panel" id="pAction"></div>
   <div class="panel" id="pResults"></div>
   <div class="panel"><h2 style="text-align:left">Table</h2><div id="pTable"></div></div>
-  <p class="mute small">Keep this page open. It updates by itself, so you don't need a new link for each card.</p>
+  <p class="mute small">Keep this page open. It updates by itself, so you don't need a new link for each card. Tap Refresh at the top any time to check.</p>
 </section>
 </div>
 
 <script>
-{
-const RELAY = "https://ntfy.sh";
-const $ = id => document.getElementById(id);
-const SUITS = ["♠","♥","♦","♣"], RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-const KEY = "cardtable21-live-v2";
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const digits = s => String(s || "").replace(/\D/g, "");
-const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
-
-/* ---------- crypto: each player's hand is encrypted with their own key ---------- */
-const b64u = buf => { let s = ""; for (const b of new Uint8Array(buf)) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
-const ub64u = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); s += "=".repeat((4 - s.length % 4) % 4); return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
-const rid = n => b64u(crypto.getRandomValues(new Uint8Array(n)));
-const keyCache = {};
-async function aes(k) { return keyCache[k] || (keyCache[k] = await crypto.subtle.importKey("raw", ub64u(k), "AES-GCM", false, ["encrypt", "decrypt"])); }
-async function enc(k, obj) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(k), new TextEncoder().encode(JSON.stringify(obj))));
-  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return b64u(out);
-}
-async function dec(k, s) {
-  try { const b = ub64u(s); const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, await aes(k), b.slice(12)); return JSON.parse(new TextDecoder().decode(pt)); }
-  catch (e) { return null; }
-}
-
-/* ---------- relay (ntfy.sh topic per game) ---------- */
-let live = false;
-function setLive(v) { live = v; const c = $("live"); if (c) { c.className = "chip " + (v ? "on" : "off"); c.textContent = v ? "Live" : "Reconnecting…"; } }
-function relay(topic, onMsg, startSince) {
-  let es = null, last = startSince || "all", chain = Promise.resolve();
-  const seen = new Set();
-  function open() {
-    try { if (es) es.close(); } catch (e) {}
-    es = new EventSource(`${RELAY}/${topic}/sse?since=${encodeURIComponent(last)}`);
-    es.onopen = () => setLive(true);
-    es.onerror = () => setLive(false);
-    es.onmessage = e => {
-      let m; try { m = JSON.parse(e.data); } catch (x) { return; }
-      if ((m.event && m.event !== "message") || !m.id || seen.has(m.id)) return;
-      seen.add(m.id); last = m.id;
-      let body; try { body = JSON.parse(m.message); } catch (x) { return; }
-      chain = chain.then(() => onMsg(body, m.id)).catch(() => {});
+(function() {
+  const RELAY = "https://ntfy.sh";
+  const $ = (id) => document.getElementById(id);
+  const SUITS = ["♠", "♥", "♦", "♣"], RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+  const KEY = "cardtable21-live-v2";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const digits = (s) => String(s || "").replace(/\D/g, "");
+  const rnd = (n) => {
+    const a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return a[0] % n;
+  };
+  const b64u = (buf) => {
+    let s = "";
+    for (const b of new Uint8Array(buf)) s += String.fromCharCode(b);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  const ub64u = (s) => {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    s += "=".repeat((4 - s.length % 4) % 4);
+    return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  };
+  const rid = (n) => b64u(crypto.getRandomValues(new Uint8Array(n)));
+  const keyCache = {};
+  async function aes(k) {
+    return keyCache[k] || (keyCache[k] = await crypto.subtle.importKey("raw", ub64u(k), "AES-GCM", false, ["encrypt", "decrypt"]));
+  }
+  async function enc(k, obj) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(k), new TextEncoder().encode(JSON.stringify(obj))));
+    const out = new Uint8Array(12 + ct.length);
+    out.set(iv);
+    out.set(ct, 12);
+    return b64u(out);
+  }
+  async function dec(k, s) {
+    try {
+      const b = ub64u(s);
+      const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, await aes(k), b.slice(12));
+      return JSON.parse(new TextDecoder().decode(pt));
+    } catch (e) {
+      return null;
+    }
+  }
+  let live = false;
+  function setLive(v) {
+    live = v;
+    const c = $("live");
+    if (c) {
+      c.className = "chip " + (v ? "on" : "off");
+      c.textContent = v ? "Live" : "Reconnecting…";
+    }
+  }
+  function relay(topic, onMsg, startSince) {
+    let es = null, last = startSince || "all", chain = Promise.resolve(), polling = false, stopped = false;
+    const seen = /* @__PURE__ */ new Set();
+    function handle(m) {
+      if (!m || m.event && m.event !== "message" || !m.id || seen.has(m.id)) return;
+      seen.add(m.id);
+      last = m.id;
+      let body;
+      try {
+        body = JSON.parse(m.message);
+      } catch (x) {
+        return;
+      }
+      chain = chain.then(() => onMsg(body, m.id)).catch(() => {
+      });
+    }
+    function open() {
+      if (!window.EventSource || stopped) return;
+      try {
+        if (es) es.close();
+      } catch (e) {
+      }
+      try {
+        es = new EventSource("".concat(RELAY, "/").concat(topic, "/sse?since=").concat(encodeURIComponent(last)));
+        es.onopen = () => setLive(true);
+        es.onerror = () => setLive(false);
+        es.onmessage = (e) => {
+          try {
+            handle(JSON.parse(e.data));
+          } catch (x) {
+          }
+        };
+      } catch (e) {
+        setLive(false);
+      }
+    }
+    async function poll() {
+      if (stopped) return false;
+      if (polling) return chain;
+      polling = true;
+      try {
+        const r = await fetch("".concat(RELAY, "/").concat(topic, "/json?poll=1&since=").concat(encodeURIComponent(last)), { cache: "no-store" });
+        if (r.ok) {
+          for (const line of (await r.text()).split("\n")) {
+            if (line.trim()) {
+              try {
+                handle(JSON.parse(line));
+              } catch (x) {
+              }
+            }
+          }
+        } else throw new Error("HTTP " + r.status);
+        return chain.then(() => true);
+      } catch (e) {
+        return false;
+      } finally {
+        polling = false;
+      }
+    }
+    let ticks = 0;
+    const timer = setInterval(() => {
+      ticks++;
+      if (document.visibilityState === "visible" && (!live || ticks % 5 === 0)) poll();
+    }, 7e3);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        open();
+        poll();
+      }
+    });
+    window.addEventListener("online", () => {
+      open();
+      poll();
+    });
+    window.addEventListener("pageshow", () => poll());
+    open();
+    poll();
+    return {
+      poll,
+      stop: () => {
+        stopped = true;
+        clearInterval(timer);
+        try {
+          if (es) es.close();
+        } catch (e) {
+        }
+      },
+      send: async (body) => {
+        for (let i = 0; i < 3; i++) {
+          try {
+            const r = await fetch("".concat(RELAY, "/").concat(topic), { method: "POST", body: JSON.stringify(body) });
+            if (r.ok) return true;
+          } catch (e) {
+          }
+          await new Promise((r) => setTimeout(r, 800 * (i + 1)));
+        }
+        toast("Couldn't reach the game server. Check your internet and try again.");
+        return false;
+      }
     };
   }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") open(); });
-  window.addEventListener("online", open);
-  open();
-  return {
-    send: async body => {
-      for (let i = 0; i < 3; i++) {
-        try { const r = await fetch(`${RELAY}/${topic}`, { method: "POST", body: JSON.stringify(body) }); if (r.ok) return true; } catch (e) {}
-        await new Promise(r => setTimeout(r, 800 * (i + 1)));
-      }
-      toast("Couldn't reach the game server. Check your internet and try again.");
-      return false;
-    }
+  function toast(t) {
+    const d = document.createElement("div");
+    d.className = "toast";
+    d.textContent = t;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 3500);
+  }
+  const IDLE_MS = 30 * 60 * 1e3;
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const fmt = (ms) => {
+    ms = Math.max(0, ms);
+    const x = Math.floor(ms / 1e3), h = Math.floor(x / 3600), m = Math.floor(x / 60) % 60;
+    return (h ? h + ":" + pad2(m) : m) + ":" + pad2(x % 60);
   };
-}
-function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
-let actx = null;
-function beep() {
-  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain();
-    o.frequency.value = 880; g.gain.value = .15; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + .18); } catch (e) {}
-}
-
-/* ---------- cards ---------- */
-function cardHTML(id, cls = "") {
-  if (id === "back") return `<div class="card back ${cls}" aria-label="Face-down card"></div>`;
-  if (id >= 52) return `<div class="card jk ${id === 53 ? "red" : ""} ${cls}" aria-label="Joker"><div class="s">★<br>JOKER</div></div>`;
-  const s = Math.floor(id / 13), r = RANKS[id % 13];
-  return `<div class="card ${s === 1 || s === 2 ? "red" : ""} ${cls}" aria-label="${r} of ${["spades","hearts","diamonds","clubs"][s]}"><div class="r">${r}</div><div class="s">${SUITS[s]}</div></div>`;
-}
-function total(hand) {
-  let t = 0, aces = 0;
-  for (const id of hand) { if (id >= 52) continue; const r = id % 13; if (r === 0) { aces++; t += 1; } else t += Math.min(r + 1, 10); }
-  while (aces-- > 0 && t + 10 <= 21) t += 10;
-  return t;
-}
-const handRow = (hand, faceUp, newest) => `<div class="hand">${hand.map((id, i) => cardHTML(faceUp ? id : "back", i === newest ? "deal" : "")).join("")}</div>`;
-const backs = n => handRow(Array(n).fill(0), false);
-const STLABEL = { turn: "Playing now", stood: "Done", bust: "Bust", wait: "Waiting" };
-function winnersOf(hands) {
-  const tots = hands.map(total), ok = tots.filter(t => t <= 21), best = ok.length ? Math.max(...ok) : null;
-  return { tots, best, win: tots.map((t, i) => t === best ? i : -1).filter(i => i >= 0) };
-}
-function resultsHTML(names, hands, order) {
-  const { tots, best, win } = winnersOf(hands);
-  const head = best === null ? "Everyone went bust" : win.length > 1 ? "It's a tie" : `${esc(names[win[0]])} wins`;
-  const sub = best === null ? "No winner this round." : win.length > 1 ? `${win.map(i => esc(names[i])).join(" and ")} share it with ${best}.` : `With ${best}${best === 21 ? ", a perfect 21" : ""}.`;
-  const rows = order.map(i => { const w = win.includes(i);
-    return `<div class="res"><div class="row" style="justify-content:space-between"><b class="${w ? "win" : ""}">${esc(names[i])}${w ? " — winner" : ""}</b>
-      <span class="who ${w ? "win" : ""}">${tots[i]}${tots[i] > 21 ? " <span class='small mute'>bust</span>" : ""}</span></div>${handRow(hands[i], true)}</div>`; }).join("");
-  return { head, sub, rows };
-}
-
-/* =====================================================================
-   PLAYER VIEW  (#g=<topic>&s=<seat>&k=<key>)
-   ===================================================================== */
-const hp = new URLSearchParams(location.hash.slice(1));
-if (hp.get("g") && hp.get("s") && hp.get("k")) startPlayer(hp.get("g"), +hp.get("s"), hp.get("k"));
-else startDealer();
-
-function startPlayer(topic, seat, k) {
-  $("player").classList.remove("hidden");
-  $("title").textContent = "Your hand";
-  $("sub").textContent = "21 card table";
-  $("chips").innerHTML = `<span class="chip off" id="live">Connecting…</span>`;
-  let st = null, hand = [], lastQ = -1, pending = "";
-  $("pRound").textContent = "Connecting to the table…";
-  $("pAction").innerHTML = `<p>Waiting for the dealer…</p>`;
-  $("pResults").classList.add("hidden");
-  const R = relay(topic, async m => {
-    if (m.k !== "s" || m.q <= lastQ) return;
-    const d = m.ps[seat] ? await dec(k, m.ps[seat].h) : null;
-    if (!d) return;
-    lastQ = m.q;
-    if (st && (st.r !== m.r || (d.h || []).length !== hand.length)) pending = "";
-    if (m.ps[seat].st !== "turn") pending = "";
-    st = m; hand = d.h || [];
-    render();
-  });
-  async function act(a) {
-    if (!st) return;
-    pending = a; render();
-    await R.send({ k: "a", s: seat, c: await enc(k, { a, r: st.r, n: hand.length, u: rid(6) }) });
+  const codeFromTopic = (t) => {
+    const m = /^p102-([A-Z0-9]{6})-/.exec(t || "");
+    return m ? m[1].slice(0, 3) + "-" + m[1].slice(3) : "";
+  };
+  function gameBar(code, t0, la, ended) {
+    $("gbar").classList.remove("hidden");
+    $("gCode").textContent = code ? "Game " + code : "Game";
+    document.title = (code ? code + " · " : "") + "Project 102 On Game";
+    const now = Date.now(), endAt = Math.min(now, (la || now) + IDLE_MS);
+    $("gClock").textContent = "⏱ " + (t0 ? fmt((ended ? endAt : now) - t0) : "0:00");
+    const left = la ? IDLE_MS - (now - la) : IDLE_MS;
+    $("gIdle").textContent = ended ? "Session ended" : "Closes if idle in " + fmt(left);
+    $("gIdle").className = "t" + (ended || left < 5 * 6e4 ? " warn" : "");
   }
-  (async () => R.send({ k: "a", s: seat, c: await enc(k, { a: "hi", u: rid(6) }) }))();
-  $("pAction").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.id === "pHit") act("hit");
-    if (b.id === "pStand") act("stand");
-  });
-  function render() {
-    if (!st) return;
-    const me = st.ps[seat], t = total(hand), names = st.ps.map(p => p.n);
-    $("title").textContent = me.n;
-    $("pRound").textContent = `Round ${st.r}`;
-    $("pHand").innerHTML = handRow(hand, true, hand.length - 1);
-    $("pTot").textContent = t;
-    $("pTotNote").textContent = t > 21 ? "Bust, over 21" : t === 21 ? "Exactly 21!" : `${hand.length} card${hand.length > 1 ? "s" : ""}`;
-    const playing = st.ps.findIndex(p => p.st === "turn");
-    const nowName = playing >= 0 ? (playing === 0 ? `the dealer (${esc(names[0])})` : esc(names[playing])) : "";
-    let a = "";
-    if (st.ph === "reveal") a = `<div class="who">Results are in</div>`;
-    else if (me.st === "turn") {
-      if (pending === "stand") a = `<div class="who">Done. Passing to the next player…</div>`;
-      else if (pending === "hit" || me.rq) a = `<div class="ask">You asked for a card. Waiting for the dealer to deal it…</div>
-        <div class="row" style="margin-top:12px"><button class="big ghost" id="pStand">Enough cards</button></div>`;
-      else a = `<div class="who">Your turn</div><p class="mute">Ask for another card, or stop here with ${t}.</p>
-        <div class="row"><button class="big" id="pHit">Request a card</button><button class="big ghost" id="pStand">Enough cards</button></div>`;
-    } else if (me.st === "bust") a = `<div class="who">Bust</div><p class="mute">Awaiting results from the dealer${nowName ? `. Now playing: ${nowName}` : ""}.</p>`;
-    else if (me.st === "stood") a = `<div class="who">Awaiting results</div><p class="mute">${nowName ? `Waiting for other players to finish. Now playing: ${nowName}.` : "Everyone is done. Waiting for the dealer to reveal."}</p>`;
-    else a = `<div class="who">Waiting for your turn</div><p class="mute">${nowName ? `Now playing: ${nowName}.` : ""}</p>`;
-    $("pAction").innerHTML = a;
-    const order = st.ps.map((_, i) => (i + 1) % st.ps.length);
-    if (st.ph === "reveal" && st.rv) {
-      const r = resultsHTML(names, st.rv, order);
-      $("pResults").classList.remove("hidden");
-      $("pResults").innerHTML = `<div class="banner">${r.head}</div><div class="mute">${r.sub}</div>${r.rows}`;
-    } else $("pResults").classList.add("hidden");
-    $("pTable").innerHTML = order.map(i => { const p = st.ps[i];
-      return `<div class="seat ${p.st === "turn" ? "now" : ""}"><div><span class="nm">${esc(p.n)}${i === seat ? " (you)" : i === 0 ? " (dealer)" : ""}</span> <span class="st ${p.st}">${STLABEL[p.st]}</span>${backs(p.c)}</div></div>`; }).join("");
-  }
-}
-
-/* =====================================================================
-   DEALER VIEW
-   ===================================================================== */
-function startDealer() {
-  let S = null, hist = [], count = 3, hideMine = false, R = null;
-  const draft = [{ name: "", phone: "" }];
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ S, hist: hist.slice(-30), draft })); } catch (e) {} };
-  try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { S = o.S; hist = o.hist || []; if (o.draft) draft.splice(0, draft.length, ...o.draft); count = Math.max(1, draft.length - 1); } } catch (e) {}
-
-  const order = () => S.players.map((_, i) => (i + 1) % S.players.length); // clockwise: player 1 … dealer last
-  const stat = (p, i) => total(p.hand) > 21 ? "bust" : p.stood ? "stood" : i === S.turn ? "turn" : "wait";
-  const link = i => `${location.href.split("#")[0]}#g=${S.topic}&s=${i}&k=${S.players[i].key}`;
-  const waLink = i => { const p = S.players[i];
-    return `https://wa.me/${digits(p.phone)}?text=${encodeURIComponent(`${p.name}, you're in our 21 card game! Open this link and keep it open. Your cards show up there live:\n${link(i)}`)}`; };
-
-  function connect() {
-    if (!S) return;
-    R = relay(S.topic, onAction, S.lastId || "all");
-  }
-  async function onAction(m, id) {
-    S.lastId = id;
-    if (m.k !== "a" || !S.players[m.s] || m.s === 0) return;
-    const p = S.players[m.s], d = await dec(p.key, m.c);
-    if (!d || S.done.includes(d.u)) return;
-    S.done.push(d.u); if (S.done.length > 300) S.done.splice(0, 100);
-    if (d.a === "hi") { if (!p.opened) { p.opened = true; save(); render(); } return; }
-    if (S.phase !== "play" || S.turn !== m.s || d.r !== S.round || p.stood) { save(); return; }
-    if (d.a === "hit" && d.n === p.hand.length && !p.req) { p.req = true; beep(); toast(`${p.name} wants a card`); }
-    else if (d.a === "stand") { snap(); p.stood = true; p.req = false; nextTurn(); toast(`${p.name} has enough cards`); }
-    else { save(); return; }
-    save(); render(); publish();
-  }
-  async function publish() {
-    if (!S || !R) return;
-    S.seq++; save();
-    const ps = await Promise.all(S.players.map(async (p, i) => ({ n: p.name, c: p.hand.length, st: stat(p, i), rq: !!p.req, h: i ? await enc(p.key, { h: p.hand }) : "" })));
-    const msg = { k: "s", q: S.seq, r: S.round, ph: S.phase, ps };
-    if (S.phase === "reveal") msg.rv = S.players.map(p => p.hand);
-    R.send(msg);
-  }
-  function snap() { hist.push(JSON.stringify(S)); if (hist.length > 30) hist.shift(); }
-  function undo() {
-    if (!hist.length) return;
-    const cur = S; S = JSON.parse(hist.pop());
-    S.seq = Math.max(S.seq, cur.seq); S.done = cur.done; S.lastId = cur.lastId;
-    S.players.forEach((p, i) => p.opened = cur.players[i] ? cur.players[i].opened : p.opened);
-    save(); render(); publish();
-  }
-  function newDeck() { const d = [...Array(54).keys()]; for (let i = d.length - 1; i > 0; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; } return d; }
-  function deal(round) {
-    S.deck = newDeck(); S.round = round; S.phase = "play";
-    for (const p of S.players) { p.hand = [S.deck.pop()]; p.stood = false; p.req = false; }
-    S.turn = S.players.length > 1 ? 1 : 0;
-    for (const p of S.players) if (total(p.hand) >= 21) p.stood = true;
-    if (S.players[S.turn].stood) nextTurn();
-    hist = []; save(); render(); publish();
-  }
-  function nextTurn() {
-    const ord = order(), start = ord.indexOf(S.turn);
-    for (let k = 1; k <= ord.length; k++) { const i = ord[(start + k) % ord.length]; if (!S.players[i].stood) { if (ord.indexOf(i) > start || S.turn === -1) { S.turn = i; return; } } }
-    S.turn = -1;
-  }
-  function giveCard() {
-    if (!S.deck.length || S.turn < 0) return;
-    snap();
-    const p = S.players[S.turn];
-    p.hand.push(S.deck.pop()); p.req = false;
-    if (total(p.hand) >= 21) { p.stood = true; nextTurn(); }
-    save(); render(); publish();
-  }
-  function stand() { snap(); const p = S.players[S.turn]; p.stood = true; p.req = false; nextTurn(); save(); render(); publish(); }
-  function reveal() { snap(); S.phase = "reveal"; S.turn = -1; save(); render(); publish(); }
-
-  /* ----- render ----- */
-  function renderSetup() {
-    while (draft.length < count + 1) draft.push({ name: "", phone: "" });
-    $("count").textContent = count;
-    $("seats").innerHTML = draft.slice(0, count + 1).map((p, i) => `
-      <div class="seat-in"><span class="mute">${i === 0 ? "Dealer (you)" : "Player " + i}</span>
-        <input data-i="${i}" data-f="name" placeholder="${i === 0 ? "Your name" : "Player " + i + "'s name"}" value="${esc(p.name)}" maxlength="20" aria-label="${i === 0 ? "Your name" : "Player " + i + " name"}">
-        ${i === 0 ? "<span></span>" : `<input data-i="${i}" data-f="phone" inputmode="tel" placeholder="WhatsApp number (optional)" value="${esc(p.phone)}" aria-label="Player ${i} WhatsApp number">`}
-      </div>`).join("");
-  }
-  function renderPlay() {
-    const ps = S.players;
-    const notOpened = ps.filter((p, i) => i && !p.opened).length;
-    $("invite").innerHTML = notOpened
-      ? `<h2>Send the links</h2><p class="mute">Each player gets one link for the whole game. Send it once. Their cards update live. ${notOpened} player${notOpened > 1 ? "s haven't" : " hasn't"} opened their link yet.</p>`
-      : `<div class="row" style="justify-content:space-between"><span>All players are connected.</span><span class="chip on">Everyone joined</span></div>`;
-    if (S.turn === -1) {
-      $("turnbox").innerHTML = `<div class="who">Everyone is done</div><p class="mute">All players have finished. Reveal the hands to pick the winner.</p><button class="big" id="doReveal">Reveal hands and winner</button>`;
-    } else {
-      const p = ps[S.turn], mine = S.turn === 0;
-      $("turnbox").innerHTML = `<div class="mute small">${mine ? "Dealer's turn" : "Player " + S.turn + " of " + (ps.length - 1)}</div>
-        <div class="who">${mine ? "Your turn" : esc(p.name) + "'s turn"}</div>
-        ${p.req ? `<div class="ask" style="margin-top:10px">${esc(p.name)} asked for a card</div>` : mine ? `<p class="mute">Your total is ${total(p.hand)}.</p>` : `<p class="mute">Waiting for ${esc(p.name)} to tap Request a card or Enough cards. You can also act for them.</p>`}
-        <div class="row" style="margin-top:12px"><button class="big" id="hit" ${S.deck.length ? "" : "disabled"}>${mine ? "Take a card" : "Give " + esc(p.name) + " a card"}</button>
-        <button class="big ghost" id="stand">${mine ? "I stand" : esc(p.name) + " has enough"}</button></div>
-        ${S.deck.length ? "" : `<p class="mute small">The deck is empty.</p>`}`;
+  let actx = null;
+  function beep() {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = 880;
+      g.gain.value = 0.15;
+      o.connect(g);
+      g.connect(actx.destination);
+      o.start();
+      o.stop(actx.currentTime + 0.18);
+    } catch (e) {
     }
-    const me = ps[0];
-    $("mine").innerHTML = hideMine ? `${backs(me.hand.length)}<p class="mute small">Hidden. Tap Show my cards to look.</p>`
-      : `${handRow(me.hand, true, me.hand.length - 1)}<p><b>${total(me.hand)}</b> <span class="st ${stat(me, 0)}">${STLABEL[stat(me, 0)]}</span></p>`;
-    $("hideMine").textContent = hideMine ? "Show my cards" : "Hide my cards";
-    $("table").innerHTML = order().map(i => { const p = ps[i];
-      const btns = i === 0 ? "" : `<div class="row" style="justify-content:flex-end"><a class="btn ${p.opened ? "ghost" : ""}" href="${esc(waLink(i))}" target="_blank" rel="noopener">${p.opened ? "Resend" : "Send link"}</a><button class="ghost" data-copy="${i}">Copy</button></div>`;
-      return `<div class="seat ${i === S.turn ? "now" : ""}"><div><span class="nm">${esc(p.name)}</span> <span class="mute small">${i === 0 ? "dealer" : "player " + i}</span>
-        <span class="st ${stat(p, i)}">${STLABEL[stat(p, i)]}</span>${p.req ? ` <span class="st turn">Wants a card</span>` : ""}
-        ${i === 0 ? "" : handRow(p.hand, false)}<div class="mute small" style="margin-top:6px">${p.hand.length} card${p.hand.length > 1 ? "s" : ""}${i === 0 ? "" : p.opened ? " · connected" : " · link not opened yet"}</div></div>${btns}</div>`; }).join("");
   }
-  function renderReveal() {
-    const r = resultsHTML(S.players.map(p => p.name), S.players.map(p => p.hand), order());
-    $("winner").innerHTML = r.head; $("winsub").innerHTML = r.sub;
-    $("results").innerHTML = `<h2>All hands</h2>${r.rows}`;
+  function cardHTML(id, cls = "") {
+    if (id === "back") return '<div class="card back '.concat(cls, '" aria-label="Face-down card"></div>');
+    if (id >= 52) return '<div class="card jk '.concat(id === 53 ? "red" : "", " ").concat(cls, '" aria-label="Joker"><div class="s">★<br>JOKER</div></div>');
+    const s = Math.floor(id / 13), r = RANKS[id % 13];
+    return '<div class="card '.concat(s === 1 || s === 2 ? "red" : "", " ").concat(cls, '" aria-label="').concat(r, " of ").concat(["spades", "hearts", "diamonds", "clubs"][s], '"><div class="r">').concat(r, '</div><div class="s">').concat(SUITS[s], "</div></div>");
   }
-  function render() {
-    const phase = S ? S.phase : "setup";
-    for (const s of ["setup", "play", "reveal"]) $(s).classList.toggle("hidden", s !== phase);
-    $("chips").innerHTML = S ? `<span class="chip">Round ${S.round}</span><span class="chip">${S.deck.length} left</span><span class="chip ${live ? "on" : "off"}" id="live">${live ? "Live" : "Connecting…"}</span>` : "";
-    if (phase === "setup") renderSetup(); else if (phase === "play") renderPlay(); else renderReveal();
-  }
-
-  document.addEventListener("input", e => { const t = e.target; if (t.dataset && t.dataset.f) { draft[+t.dataset.i][t.dataset.f] = t.value; save(); } });
-  document.addEventListener("click", async e => {
-    const t = e.target.closest("button"); if (!t) return;
-    const id = t.id;
-    try { if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } } catch (x) {} // unlock sound on first tap (iPhone)
-    if (t.dataset.copy) { try { await navigator.clipboard.writeText(link(+t.dataset.copy)); toast("Link copied"); } catch (x) { toast("Couldn't copy, use Send link instead"); } return; }
-    if (id === "minus" && count > 1) { count--; draft.length = count + 1; save(); renderSetup(); }
-    if (id === "plus" && count < 9) { count++; renderSetup(); }
-    if (id === "start") {
-      const players = draft.slice(0, count + 1).map((p, i) => ({ name: (p.name || "").trim() || (i === 0 ? "Dealer" : "Player " + i), phone: p.phone, key: rid(16), hand: [], stood: false, req: false, opened: false }));
-      S = { topic: "c21-" + rid(12), seq: 0, round: 1, phase: "play", turn: 1, deck: [], players, done: [], lastId: "all" };
-      connect(); deal(1);
+  function total(hand) {
+    let t = 0, aces = 0;
+    for (const id of hand) {
+      if (id >= 52) continue;
+      const r = id % 13;
+      if (r === 0) {
+        aces++;
+        t += 1;
+      } else t += Math.min(r + 1, 10);
     }
-    if (id === "hit") giveCard();
-    if (id === "stand") stand();
-    if (id === "doReveal" || id === "revealNow") reveal();
-    if (id === "undo" || id === "undo2") undo();
-    if (id === "hideMine") { hideMine = !hideMine; renderPlay(); }
-    if (id === "again") deal(S.round + 1);
-    if (id === "newGame" || id === "newGame2") { S = null; hist = []; save(); location.reload(); }
+    while (aces-- > 0 && t + 10 <= 21) t += 10;
+    return t;
+  }
+  const handRow = (hand, faceUp, newest) => '<div class="hand">'.concat(hand.map((id, i) => cardHTML(faceUp ? id : "back", i === newest ? "deal" : "")).join(""), "</div>");
+  const backs = (n) => handRow(Array(n).fill(0), false);
+  const STLABEL = { turn: "Playing now", stood: "Done", bust: "Bust", wait: "Waiting" };
+  function winnersOf(hands) {
+    const tots = hands.map(total), ok = tots.filter((t) => t <= 21), best = ok.length ? Math.max(...ok) : null;
+    return { tots, best, win: tots.map((t, i) => t === best ? i : -1).filter((i) => i >= 0) };
+  }
+  function resultsHTML(names, hands, order) {
+    const { tots, best, win } = winnersOf(hands);
+    const head = best === null ? "Everyone went bust" : win.length > 1 ? "It's a tie" : "".concat(esc(names[win[0]]), " wins");
+    const sub = best === null ? "No winner this round." : win.length > 1 ? "".concat(win.map((i) => esc(names[i])).join(" and "), " share it with ").concat(best, ".") : "With ".concat(best).concat(best === 21 ? ", a perfect 21" : "", ".");
+    const rows = order.map((i) => {
+      const w = win.includes(i);
+      return '<div class="res"><div class="row" style="justify-content:space-between"><b class="'.concat(w ? "win" : "", '">').concat(esc(names[i])).concat(w ? " — winner" : "", '</b>\n      <span class="who ').concat(w ? "win" : "", '">').concat(tots[i]).concat(tots[i] > 21 ? " <span class='small mute'>bust</span>" : "", "</span></div>").concat(handRow(hands[i], true), "</div>");
+    }).join("");
+    return { head, sub, rows };
+  }
+  window.__started = true;
+  $("boot").style.display = "none";
+  const hp = {};
+  decodeURIComponent(location.hash.slice(1)).replace(/&amp;/g, "&").split("&").forEach((kv) => {
+    const i = kv.indexOf("=");
+    if (i > 0) hp[kv.slice(0, i)] = kv.slice(i + 1);
   });
-  connect();
-  render();
-  // re-render the Live chip
-  setInterval(() => { const c = $("live"); if (c) setLive(live); }, 2000);
-}
-}
+  window.addEventListener("hashchange", () => location.reload());
+  if (hp.g && hp.s && hp.k) startPlayer(hp.g, +hp.s, hp.k);
+  else {
+    $("sub").textContent = "Dealer's table";
+    startDealer();
+  }
+  function startPlayer(topic, seat, k) {
+    $("player").classList.remove("hidden");
+    $("sub").textContent = "Your hand";
+    const code = codeFromTopic(topic);
+    gameBar(code, 0, 0, false);
+    $("chips").innerHTML = '<span class="chip off" id="live">Connecting…</span>';
+    let st = null, hand = [], lastQ = -1, pending = "";
+    $("pRound").textContent = "Connecting to the table…";
+    $("pAction").innerHTML = "<p>Waiting for the dealer…</p>";
+    $("pResults").classList.add("hidden");
+    if (!window.crypto || !crypto.subtle) {
+      $("pStatus").textContent = "This browser can't open the game";
+      $("pStatusNote").textContent = "Open the link in Safari or Chrome (not inside another app), and make sure the address starts with https.";
+      return;
+    }
+    const isEnded = () => !!st && (st.ph === "closed" || Date.now() - st.la > IDLE_MS);
+    let wasEnded = false;
+    function setStatus() {
+      const s = $("pStatus"), n = $("pStatusNote");
+      if (st) gameBar(st.cd || code, st.t0, st.la, isEnded());
+      else gameBar(code, 0, 0, false);
+      if (!st) {
+        s.className = "gstate wait";
+        s.textContent = "Connecting to the game…";
+        n.textContent = "Tap Refresh at the top if nothing appears.";
+        return;
+      }
+      if (isEnded()) {
+        s.className = "gstate ended";
+        s.textContent = "Game session ended";
+        n.textContent = st.ph === "closed" && st.why === "dealer" ? "The dealer closed this game. Ask the dealer for a new link." : "The game closed after 30 minutes with no activity. Ask the dealer for a new link.";
+      } else if (st.ph === "reveal") {
+        s.className = "gstate done";
+        s.textContent = "Game completed · Round ".concat(st.r);
+        n.textContent = "Results are below. Keep this page open for the next round.";
+      } else {
+        s.className = "gstate live";
+        s.textContent = "Game is live · Round ".concat(st.r);
+        n.textContent = live ? "Updates arrive by themselves." : "Tap Refresh at the top to check for new cards.";
+      }
+    }
+    setInterval(() => {
+      setStatus();
+      if (isEnded() !== wasEnded) render();
+    }, 1e3);
+    $("gRefresh").addEventListener("click", async () => {
+      const b = $("gRefresh");
+      b.disabled = true;
+      b.textContent = "Checking…";
+      const before = lastQ, ok = await R.poll();
+      b.disabled = false;
+      b.textContent = "↻ Refresh";
+      if (!ok) toast("Couldn't reach the game. Check your internet and try again.");
+      else if (!st) toast("The dealer hasn't dealt yet, or this link is from an older game.");
+      else toast(lastQ > before ? "Updated with the dealer's latest cards" : "You're up to date");
+    });
+    const R = relay(topic, async (m) => {
+      if (m.k !== "s" || m.q <= lastQ) return;
+      const d = m.ps[seat] ? await dec(k, m.ps[seat].h) : null;
+      if (!d) return;
+      lastQ = m.q;
+      if (st && (st.r !== m.r || (d.h || []).length !== hand.length)) pending = "";
+      if (m.ps[seat].st !== "turn") pending = "";
+      st = m;
+      hand = d.h || [];
+      render();
+    });
+    async function act(a) {
+      if (!st) return;
+      pending = a;
+      render();
+      await R.send({ k: "a", s: seat, c: await enc(k, { a, r: st.r, n: hand.length, u: rid(6) }) });
+    }
+    (async () => R.send({ k: "a", s: seat, c: await enc(k, { a: "hi", u: rid(6) }) }))();
+    $("pAction").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.id === "pHit") act("hit");
+      if (b.id === "pStand") act("stand");
+    });
+    function render() {
+      setStatus();
+      if (!st) return;
+      const me = st.ps[seat], t = total(hand), names = st.ps.map((p) => p.n);
+      $("sub").textContent = "".concat(me.n, "'s hand");
+      wasEnded = isEnded();
+      $("pRound").textContent = "Round ".concat(st.r);
+      $("pHand").innerHTML = handRow(hand, true, hand.length - 1);
+      $("pTot").textContent = t;
+      $("pTotNote").textContent = t > 21 ? "Bust, over 21" : t === 21 ? "Exactly 21!" : "".concat(hand.length, " card").concat(hand.length > 1 ? "s" : "");
+      const playing = st.ps.findIndex((p) => p.st === "turn");
+      const nowName = playing >= 0 ? playing === 0 ? "the dealer (".concat(esc(names[0]), ")") : esc(names[playing]) : "";
+      let a = "";
+      if (wasEnded) a = '<div class="who">Game session ended</div><p class="mute">No more moves in this game. Ask the dealer for a new link to play again.</p>';
+      else if (st.ph === "reveal") a = '<div class="who">Results are in</div>';
+      else if (me.st === "turn") {
+        if (pending === "stand") a = '<div class="who">Done. Passing to the next player…</div>';
+        else if (pending === "hit" || me.rq) a = '<div class="ask">You asked for a card. Waiting for the dealer to deal it…</div>\n        <div class="row" style="margin-top:12px"><button class="big ghost" id="pStand">Enough cards</button></div>';
+        else a = '<div class="who">Your turn</div><p class="mute">Ask for another card, or stop here with '.concat(t, '.</p>\n        <div class="row"><button class="big" id="pHit">Request a card</button><button class="big ghost" id="pStand">Enough cards</button></div>');
+      } else if (me.st === "bust") a = '<div class="who">Bust</div><p class="mute">Awaiting results from the dealer'.concat(nowName ? ". Now playing: ".concat(nowName) : "", ".</p>");
+      else if (me.st === "stood") a = '<div class="who">Awaiting results</div><p class="mute">'.concat(nowName ? "Waiting for other players to finish. Now playing: ".concat(nowName, ".") : "Everyone is done. Waiting for the dealer to reveal.", "</p>");
+      else a = '<div class="who">Waiting for your turn</div><p class="mute">'.concat(nowName ? "Now playing: ".concat(nowName, ".") : "", "</p>");
+      $("pAction").innerHTML = a;
+      const order = st.ps.map((_, i) => (i + 1) % st.ps.length);
+      if (st.ph === "reveal" && st.rv) {
+        const r = resultsHTML(names, st.rv, order);
+        $("pResults").classList.remove("hidden");
+        $("pResults").innerHTML = '<div class="banner">'.concat(r.head, '</div><div class="mute">').concat(r.sub, "</div>").concat(r.rows);
+      } else $("pResults").classList.add("hidden");
+      $("pTable").innerHTML = order.map((i) => {
+        const p = st.ps[i];
+        return '<div class="seat '.concat(p.st === "turn" ? "now" : "", '"><div><span class="nm">').concat(esc(p.n)).concat(i === seat ? " (you)" : i === 0 ? " (dealer)" : "", '</span> <span class="st ').concat(p.st, '">').concat(STLABEL[p.st], "</span>").concat(backs(p.c), "</div></div>");
+      }).join("");
+    }
+  }
+  function startDealer() {
+    let S = null, hist = [], count = 3, hideMine = false, R = null;
+    const draft = [{ name: "", phone: "" }];
+    const save = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ S, hist: hist.slice(-30), draft }));
+      } catch (e) {
+      }
+    };
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (o) {
+        S = o.S;
+        hist = o.hist || [];
+        if (o.draft) draft.splice(0, draft.length, ...o.draft);
+        count = Math.max(1, draft.length - 1);
+      }
+    } catch (e) {
+    }
+    if (S && !S.code) {
+      S = null;
+      hist = [];
+    }
+    let notice = "";
+    const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    const newCode = () => {
+      let c = "";
+      for (let i = 0; i < 6; i++) c += CODE_CHARS[rnd(CODE_CHARS.length)];
+      return c.slice(0, 3) + "-" + c.slice(3);
+    };
+    const order = () => S.players.map((_, i) => (i + 1) % S.players.length);
+    const stat = (p, i) => total(p.hand) > 21 ? "bust" : p.stood ? "stood" : i === S.turn ? "turn" : "wait";
+    const link = (i) => "".concat(location.href.split("#")[0], "#g=").concat(S.topic, "&s=").concat(i, "&k=").concat(S.players[i].key);
+    const waLink = (i) => {
+      const p = S.players[i];
+      return "https://wa.me/".concat(digits(p.phone), "?text=").concat(encodeURIComponent("".concat(p.name, ", you're in Project 102 On Game, game ").concat(S.code, "! Open this link and keep it open. Your cards show up there live:\n").concat(link(i))));
+    };
+    function connect() {
+      if (!S) return;
+      if (R) R.stop();
+      const topic = S.topic;
+      R = relay(topic, (m, id) => S && S.topic === topic ? onAction(m, id) : null, S.lastId || "all");
+    }
+    async function onAction(m, id) {
+      S.lastId = id;
+      if (m.k !== "a" || !S.players[m.s] || m.s === 0) return;
+      const p = S.players[m.s], d = await dec(p.key, m.c);
+      if (!d || S.done.includes(d.u)) return;
+      S.done.push(d.u);
+      if (S.done.length > 300) S.done.splice(0, 100);
+      if (d.a === "hi") {
+        if (!p.opened) {
+          p.opened = true;
+          save();
+          render();
+        }
+        return;
+      }
+      if (S.phase !== "play" || S.turn !== m.s || d.r !== S.round || p.stood) {
+        save();
+        return;
+      }
+      if (d.a === "hit" && d.n === p.hand.length && !p.req) {
+        p.req = true;
+        beep();
+        toast("".concat(p.name, " wants a card"));
+      } else if (d.a === "stand") {
+        snap();
+        p.stood = true;
+        p.req = false;
+        nextTurn();
+        toast("".concat(p.name, " has enough cards"));
+      } else {
+        save();
+        return;
+      }
+      save();
+      render();
+      publish();
+    }
+    async function publish(closeWhy) {
+      if (!S || !R) return;
+      S.seq++;
+      if (!closeWhy) S.lastAct = Date.now();
+      save();
+      const ps = await Promise.all(S.players.map(async (p, i) => ({ n: p.name, c: p.hand.length, st: stat(p, i), rq: !!p.req, h: i ? await enc(p.key, { h: p.hand }) : "" })));
+      const msg = { k: "s", q: S.seq, r: S.round, ph: closeWhy ? "closed" : S.phase, why: closeWhy || "", cd: S.code, t0: S.t0, la: S.lastAct, ps };
+      if (S.phase === "reveal") msg.rv = S.players.map((p) => p.hand);
+      return R.send(msg);
+    }
+    function snap() {
+      hist.push(JSON.stringify(S));
+      if (hist.length > 30) hist.shift();
+    }
+    function undo() {
+      if (!hist.length) return;
+      const cur = S;
+      S = JSON.parse(hist.pop());
+      S.seq = Math.max(S.seq, cur.seq);
+      S.done = cur.done;
+      S.lastId = cur.lastId;
+      S.players.forEach((p, i) => p.opened = cur.players[i] ? cur.players[i].opened : p.opened);
+      save();
+      render();
+      publish();
+    }
+    function newDeck() {
+      const d = [...Array(54).keys()];
+      for (let i = d.length - 1; i > 0; i--) {
+        const j = rnd(i + 1);
+        [d[i], d[j]] = [d[j], d[i]];
+      }
+      return d;
+    }
+    function deal(round) {
+      S.deck = newDeck();
+      S.round = round;
+      S.phase = "play";
+      for (const p of S.players) {
+        p.hand = [S.deck.pop()];
+        p.stood = false;
+        p.req = false;
+      }
+      S.turn = S.players.length > 1 ? 1 : 0;
+      for (const p of S.players) if (total(p.hand) >= 21) p.stood = true;
+      if (S.players[S.turn].stood) nextTurn();
+      hist = [];
+      save();
+      render();
+      publish();
+    }
+    function nextTurn() {
+      const ord = order(), start = ord.indexOf(S.turn);
+      for (let k = 1; k <= ord.length; k++) {
+        const i = ord[(start + k) % ord.length];
+        if (!S.players[i].stood) {
+          if (ord.indexOf(i) > start || S.turn === -1) {
+            S.turn = i;
+            return;
+          }
+        }
+      }
+      S.turn = -1;
+    }
+    function giveCard() {
+      if (!S.deck.length || S.turn < 0) return;
+      snap();
+      const p = S.players[S.turn];
+      p.hand.push(S.deck.pop());
+      p.req = false;
+      if (total(p.hand) >= 21) {
+        p.stood = true;
+        nextTurn();
+      }
+      save();
+      render();
+      publish();
+    }
+    function stand() {
+      snap();
+      const p = S.players[S.turn];
+      p.stood = true;
+      p.req = false;
+      nextTurn();
+      save();
+      render();
+      publish();
+    }
+    function reveal() {
+      snap();
+      S.phase = "reveal";
+      S.turn = -1;
+      save();
+      render();
+      publish();
+    }
+    async function endGame(why) {
+      if (!S) return;
+      const code = S.code, r = R;
+      try {
+        await publish(why);
+      } catch (e) {
+      }
+      if (r) r.stop();
+      R = null;
+      S = null;
+      hist = [];
+      save();
+      notice = why === "idle" ? "Game ".concat(code, " was closed after 30 minutes with no activity. Start a new game below.") : "Game ".concat(code, " has ended. Start a new game below.");
+      $("gbar").classList.add("hidden");
+      document.title = "Project 102 On Game";
+      render();
+    }
+    function tick() {
+      if (!S) return;
+      if (Date.now() - S.lastAct > IDLE_MS) {
+        endGame("idle");
+        return;
+      }
+      gameBar(S.code, S.t0, S.lastAct, false);
+    }
+    setInterval(tick, 1e3);
+    $("gRefresh").addEventListener("click", async () => {
+      if (!S || !R) return;
+      const b = $("gRefresh");
+      b.disabled = true;
+      b.textContent = "Refreshing…";
+      await R.poll();
+      const ok = await publish();
+      b.disabled = false;
+      b.textContent = "↻ Refresh";
+      toast(ok ? "Game refreshed and sent to all players. Idle timer reset." : "Couldn't reach the game server. Try again.");
+    });
+    function renderSetup() {
+      while (draft.length < count + 1) draft.push({ name: "", phone: "" });
+      $("notice").classList.toggle("hidden", !notice);
+      $("notice").textContent = notice;
+      $("count").textContent = count;
+      $("seats").innerHTML = draft.slice(0, count + 1).map((p, i) => '\n      <div class="seat-in"><span class="mute">'.concat(i === 0 ? "Dealer (you)" : "Player " + i, '</span>\n        <input data-i="').concat(i, '" data-f="name" placeholder="').concat(i === 0 ? "Your name" : "Player " + i + "'s name", '" value="').concat(esc(p.name), '" maxlength="20" aria-label="').concat(i === 0 ? "Your name" : "Player " + i + " name", '">\n        ').concat(i === 0 ? "<span></span>" : '<input data-i="'.concat(i, '" data-f="phone" inputmode="tel" placeholder="WhatsApp number (optional)" value="').concat(esc(p.phone), '" aria-label="Player ').concat(i, ' WhatsApp number">'), "\n      </div>")).join("");
+    }
+    function renderPlay() {
+      const ps = S.players;
+      const notOpened = ps.filter((p, i) => i && !p.opened).length;
+      $("invite").innerHTML = notOpened ? '<h2>Send the links</h2><p class="mute">Each player gets one link for the whole game. Send it once. Their cards update live. '.concat(notOpened, " player").concat(notOpened > 1 ? "s haven't" : " hasn't", " opened their link yet.</p>") : '<div class="row" style="justify-content:space-between"><span>All players are connected.</span><span class="chip on">Everyone joined</span></div>';
+      if (S.turn === -1) {
+        $("turnbox").innerHTML = '<div class="who">Everyone is done</div><p class="mute">All players have finished. Reveal the hands to pick the winner.</p><button class="big" id="doReveal">Reveal hands and winner</button>';
+      } else {
+        const p = ps[S.turn], mine = S.turn === 0;
+        $("turnbox").innerHTML = '<div class="mute small">'.concat(mine ? "Dealer's turn" : "Player " + S.turn + " of " + (ps.length - 1), '</div>\n        <div class="who">').concat(mine ? "Your turn" : esc(p.name) + "'s turn", "</div>\n        ").concat(p.req ? '<div class="ask" style="margin-top:10px">'.concat(esc(p.name), " asked for a card</div>") : mine ? '<p class="mute">Your total is '.concat(total(p.hand), ".</p>") : '<p class="mute">Waiting for '.concat(esc(p.name), " to tap Request a card or Enough cards. You can also act for them.</p>"), '\n        <div class="row" style="margin-top:12px"><button class="big" id="hit" ').concat(S.deck.length ? "" : "disabled", ">").concat(mine ? "Take a card" : "Give " + esc(p.name) + " a card", '</button>\n        <button class="big ghost" id="stand">').concat(mine ? "I stand" : esc(p.name) + " has enough", "</button></div>\n        ").concat(S.deck.length ? "" : '<p class="mute small">The deck is empty.</p>');
+      }
+      const me = ps[0];
+      $("mine").innerHTML = hideMine ? "".concat(backs(me.hand.length), '<p class="mute small">Hidden. Tap Show my cards to look.</p>') : "".concat(handRow(me.hand, true, me.hand.length - 1), "<p><b>").concat(total(me.hand), '</b> <span class="st ').concat(stat(me, 0), '">').concat(STLABEL[stat(me, 0)], "</span></p>");
+      $("hideMine").textContent = hideMine ? "Show my cards" : "Hide my cards";
+      $("table").innerHTML = order().map((i) => {
+        const p = ps[i];
+        const btns = i === 0 ? "" : '<div class="row" style="justify-content:flex-end"><a class="btn '.concat(p.opened ? "ghost" : "", '" href="').concat(esc(waLink(i)), '" target="_blank" rel="noopener">').concat(p.opened ? "Resend" : "Send link", '</a><button class="ghost" data-copy="').concat(i, '">Copy</button></div>');
+        return '<div class="seat '.concat(i === S.turn ? "now" : "", '"><div><span class="nm">').concat(esc(p.name), '</span> <span class="mute small">').concat(i === 0 ? "dealer" : "player " + i, '</span>\n        <span class="st ').concat(stat(p, i), '">').concat(STLABEL[stat(p, i)], "</span>").concat(p.req ? ' <span class="st turn">Wants a card</span>' : "", "\n        ").concat(i === 0 ? "" : handRow(p.hand, false), '<div class="mute small" style="margin-top:6px">').concat(p.hand.length, " card").concat(p.hand.length > 1 ? "s" : "").concat(i === 0 ? "" : p.opened ? " · connected" : " · link not opened yet", "</div></div>").concat(btns, "</div>");
+      }).join("");
+    }
+    function renderReveal() {
+      const r = resultsHTML(S.players.map((p) => p.name), S.players.map((p) => p.hand), order());
+      $("winner").innerHTML = r.head;
+      $("winsub").innerHTML = r.sub;
+      $("results").innerHTML = "<h2>All hands</h2>".concat(r.rows);
+    }
+    function render() {
+      const phase = S ? S.phase : "setup";
+      $("notice").classList.toggle("hidden", !notice || !!S);
+      $("notice").textContent = notice;
+      for (const s of ["setup", "play", "reveal"]) $(s).classList.toggle("hidden", s !== phase);
+      $("chips").innerHTML = S ? '<span class="chip">Round '.concat(S.round, '</span><span class="chip">').concat(S.deck.length, ' left</span><span class="chip ').concat(live ? "on" : "off", '" id="live">').concat(live ? "Live" : "Connecting…", "</span>") : "";
+      if (phase === "setup") renderSetup();
+      else if (phase === "play") renderPlay();
+      else renderReveal();
+    }
+    document.addEventListener("input", (e) => {
+      const t = e.target;
+      if (t.dataset && t.dataset.f) {
+        draft[+t.dataset.i][t.dataset.f] = t.value;
+        save();
+      }
+    });
+    document.addEventListener("click", async (e) => {
+      const t = e.target.closest("button");
+      if (!t) return;
+      const id = t.id;
+      try {
+        if (!actx) {
+          actx = new (window.AudioContext || window.webkitAudioContext)();
+          actx.resume();
+        }
+      } catch (x) {
+      }
+      if (t.dataset.copy) {
+        try {
+          await navigator.clipboard.writeText(link(+t.dataset.copy));
+          toast("Link copied");
+        } catch (x) {
+          toast("Couldn't copy, use Send link instead");
+        }
+        return;
+      }
+      if (id === "minus" && count > 1) {
+        count--;
+        draft.length = count + 1;
+        save();
+        renderSetup();
+      }
+      if (id === "plus" && count < 9) {
+        count++;
+        renderSetup();
+      }
+      if (id === "start") {
+        const players = draft.slice(0, count + 1).map((p, i) => ({ name: (p.name || "").trim() || (i === 0 ? "Dealer" : "Player " + i), phone: p.phone, key: rid(16), hand: [], stood: false, req: false, opened: false }));
+        const code = newCode();
+        S = { code, topic: "p102-" + code.replace("-", "") + "-" + rid(9), t0: Date.now(), lastAct: Date.now(), seq: 0, round: 1, phase: "play", turn: 1, deck: [], players, done: [], lastId: "all" };
+        notice = "";
+        connect();
+        deal(1);
+      }
+      if (id === "hit") giveCard();
+      if (id === "stand") stand();
+      if (id === "doReveal" || id === "revealNow") reveal();
+      if (id === "undo" || id === "undo2") undo();
+      if (id === "hideMine") {
+        hideMine = !hideMine;
+        renderPlay();
+      }
+      if (id === "again") deal(S.round + 1);
+      if (id === "newGame" || id === "newGame2") endGame("dealer");
+    });
+    connect();
+    if (S && Date.now() - S.lastAct > IDLE_MS) endGame("idle");
+    else {
+      render();
+      tick();
+    }
+    setInterval(() => {
+      const c = $("live");
+      if (c) setLive(live);
+    }, 2e3);
+  }
+})();
 </script>
 </body>
 </html>
