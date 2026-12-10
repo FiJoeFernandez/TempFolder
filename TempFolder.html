@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21 card table</title>
+<meta name="claude:search" content="A phone card-table app for playing 21 with friends over WhatsApp. The admin sets the number of players, shuffles a 54-card deck with two jokers, deals one card each, then deals more cards in clockwise turns. Each player gets a private WhatsApp link that shows only their own hand on a green felt table, and the app reveals all hands and picks the winner at the end. Similar to blackjack or pontoon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly dealer at a home card night, calm and clear
+   IDEA: a felt card table with a dealer's tray; the phone is the table
+   PICTURE: real-looking playing cards fanned on felt, face down for others
+   COLOUR and TYPE: deep felt green, ivory cards, red and black suits, brass accent; DM Serif Display + Inter
+   LAYOUT: one column, table seats as rows, the current turn's actions large at the top */
+:root{color-scheme:dark;--felt:#0f4a35;--felt2:#0b3a29;--rail:#082a1e;--ink:#f3efe4;--mute:#b9c9bf;--brass:#e0b54a;--ivory:#fbf8f1;--red:#c8102e;--blk:#15171a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 80% at 50% 0%,#17644a 0%,var(--felt) 45%,var(--felt2) 100%) fixed}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,46px)}h2{font-size:24px}
+.wrap{max-width:720px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.mute{color:var(--mute)}.small{font-size:13px}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--brass);color:#1d1606;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(243,239,228,.45)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+input{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:var(--ink);width:100%}
+.panel{background:rgba(4,30,21,.55);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.3);font-size:13px;white-space:nowrap}
+</style>
+<header class="top">
+  <div><h1 id="title">21 card table</h1><div class="mute" id="sub">Admin's table. Deal from here, send each hand on WhatsApp.</div></div>
+  <div class="row" id="topchips"></div>
+</header>
+
+<!-- CARDS -->
+<style>
+.hand{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.card{width:52px;height:74px;border-radius:7px;background:var(--ivory);color:var(--blk);position:relative;box-shadow:0 2px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.3);font-weight:700;flex:none}
+.card.red{color:var(--red)}
+.card .r{position:absolute;top:4px;left:6px;font-size:15px;line-height:1}
+.card .s{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+.card.jk .s{font:700 10px Inter;letter-spacing:.5px;text-align:center;line-height:1.1}
+.card.back{background:repeating-linear-gradient(45deg,#8a1c24 0 6px,#a8262f 6px 12px);border:3px solid var(--ivory)}
+.big .card{width:clamp(78px,24vw,110px);height:clamp(110px,34vw,156px);border-radius:11px}
+.big .card .r{font-size:clamp(20px,5vw,26px);top:8px;left:10px}
+.big .card .s{font-size:clamp(42px,11vw,58px)}
+.big .card.jk .s{font-size:clamp(13px,3.4vw,16px)}
+.big .hand{gap:10px;justify-content:center}
+.deal{animation:in .35s ease-out}
+@keyframes in{from{transform:translateY(-18px) rotate(-6deg);opacity:0}}
+</style>
+
+<!-- SETUP -->
+<style>
+.seat-in{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper output{font:400 40px "DM Serif Display",serif;min-width:48px;text-align:center}
+@media(max-width:520px){.seat-in{grid-template-columns:24px minmax(0,1fr)}.seat-in input:nth-child(3){grid-column:2}}
+</style>
+<section id="setup" class="panel hidden">
+  <h2>New game</h2>
+  <p class="mute">How many players, including you? You are seat 1 and the dealer.</p>
+  <div class="stepper">
+    <button class="ghost" id="minus" aria-label="Fewer players">−</button>
+    <output id="count">4</output>
+    <button class="ghost" id="plus" aria-label="More players">+</button>
+    <span class="mute">players</span>
+  </div>
+  <p class="mute small">Names in clockwise order around the table. WhatsApp number is optional, with country code (e.g. 971501234567). Without it, WhatsApp asks you to pick the chat.</p>
+  <div id="seats"></div>
+  <p class="mute small">Scoring: A is 1 or 11, J Q K are 10, Jokers are 0. Closest to 21 without going over wins.</p>
+  <button id="start">Shuffle and deal one card each</button>
+</section>
+
+<!-- PLAY -->
+<style>
+.turn{display:grid;gap:12px}
+.turn .who{font:400 28px "DM Serif Display",serif}
+.seat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
+.seat:first-child{border-top:0}
+.seat.now{background:linear-gradient(90deg,rgba(224,181,74,.16),transparent);margin:0 -18px;padding:14px 18px}
+.seat .nm{font-weight:700}
+.st{font-size:13px;white-space:nowrap}
+.st.bust{color:#ff9a9a}.st.stood{color:var(--mute)}.st.go{color:var(--brass)}
+.send.unsent{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(224,181,74,.25)}}
+</style>
+<section id="play" class="hidden">
+  <div class="panel turn" id="turnbox"></div>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between"><h2>Your hand</h2><button class="ghost" id="hideMine">Hide my cards</button></div>
+    <div id="mine"></div>
+  </div>
+  <div class="panel">
+    <h2>Table, clockwise</h2>
+    <p class="mute small">Other hands stay face down until the reveal. Tap Send after every new card so the player's link is up to date.</p>
+    <div id="table"></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <button class="ghost" id="undo">Undo</button>
+    <button class="ghost" id="revealNow">Reveal all hands now</button>
+    <button class="ghost" id="newGame">New game</button>
+  </div>
+</section>
+
+<!-- REVEAL -->
+<style>
+.res{padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
+.res .tot{font:400 30px "DM Serif Display",serif;white-space:nowrap}
+.win{color:var(--brass)}
+.banner{font:400 clamp(28px,6vw,40px) "DM Serif Display",serif;color:var(--brass)}
+</style>
+<section id="reveal" class="hidden">
+  <div class="panel"><div class="banner" id="winner"></div><div class="mute" id="winsub"></div></div>
+  <div class="panel" id="results"></div>
+  <div class="row" style="margin-top:16px">
+    <button id="again">Next round, same players</button>
+    <button class="ghost" id="undo2">Undo reveal</button>
+    <button class="ghost" id="newGame2">New game</button>
+  </div>
+</section>
+
+<!-- PLAYER VIEW -->
+<style>
+#player{text-align:center}
+#player .tot{font:400 64px "DM Serif Display",serif;line-height:1}
+</style>
+<section id="player" class="hidden">
+  <div class="panel big">
+    <div class="mute" id="pRound"></div>
+    <h2 id="pName" style="font-size:32px;margin-top:4px"></h2>
+    <div id="pHand"></div>
+    <div style="margin-top:18px"><div class="tot" id="pTot"></div><div class="mute" id="pStat"></div></div>
+  </div>
+  <div class="panel">
+    <p style="margin-top:0">These are only your cards. Each time the admin deals you a card, you'll get a new link on WhatsApp.</p>
+    <div id="pAsk"></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+{
+// Set after publishing so player links point at this page.
+const BASE = "";
+const $ = id => document.getElementById(id);
+const SUITS = ["♠","♥","♦","♣"], RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+const ALPH = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const KEY = "cardtable21-v1";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits = s => String(s || "").replace(/\D/g, "");
+const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+
+function cardHTML(id, cls = "") {
+  if (id === "back") return `<div class="card back ${cls}" aria-label="Face-down card"></div>`;
+  if (id >= 52) return `<div class="card jk ${id === 53 ? "red" : ""} ${cls}" aria-label="Joker"><div class="s">★<br>JOKER</div></div>`;
+  const s = Math.floor(id / 13), r = RANKS[id % 13];
+  return `<div class="card ${s === 1 || s === 2 ? "red" : ""} ${cls}" aria-label="${r} of ${["spades","hearts","diamonds","clubs"][s]}"><div class="r">${r}</div><div class="s">${SUITS[s]}</div></div>`;
+}
+function total(hand) {
+  let t = 0, aces = 0;
+  for (const id of hand) {
+    if (id >= 52) continue;
+    const r = id % 13;
+    if (r === 0) { aces++; t += 1; } else t += Math.min(r + 1, 10);
+  }
+  while (aces-- > 0 && t + 10 <= 21) t += 10;
+  return t;
+}
+function handRow(hand, faceUp, newest) {
+  return `<div class="hand">${hand.map((id, i) => cardHTML(faceUp ? id : "back", i === newest ? "deal" : "")).join("")}</div>`;
+}
+
+/* ---------- link encoding: #h-<seed><cards>-<nameHex>-<adminDigits>-<round> ---------- */
+function encodeHand(p, st) {
+  const seed = rnd(62);
+  const cards = p.hand.map((id, k) => ALPH[(id + seed + 7 * k) % 62]).join("");
+  const nameHex = [...new TextEncoder().encode(p.name)].map(b => b.toString(16).padStart(2, "0")).join("");
+  return `h-${ALPH[seed]}${cards}-${nameHex || "0"}-${digits(st.players[0].phone) || "0"}-${st.round}`;
+}
+function decodeHand(h) {
+  const m = /^h-([0-9a-zA-Z]+)-([0-9a-f]+)-(\d+)-(\d+)$/.exec(h);
+  if (!m) return null;
+  const seed = ALPH.indexOf(m[1][0]), hand = [];
+  for (let k = 1; k < m[1].length; k++) {
+    const id = (((ALPH.indexOf(m[1][k]) - seed - 7 * (k - 1)) % 62) + 62) % 62;
+    if (id > 53) return null;
+    hand.push(id);
+  }
+  let name = "Player";
+  try { if (m[2] !== "0") name = new TextDecoder().decode(new Uint8Array(m[2].match(/../g).map(x => parseInt(x, 16)))); } catch (e) {}
+  return { hand, name, admin: m[3] === "0" ? "" : m[3], round: +m[4] };
+}
+function waLink(p, st) {
+  const base = (BASE || location.href.split("#")[0]);
+  const url = `${base}#${encodeHand(p, st)}`;
+  const text = `${p.name}, here are your cards for round ${st.round} (${p.hand.length} card${p.hand.length > 1 ? "s" : ""}). Only you can see them:\n${url}`;
+  return `https://wa.me/${digits(p.phone)}?text=${encodeURIComponent(text)}`;
+}
+
+/* ---------- player view ---------- */
+function showPlayer(d) {
+  for (const s of ["setup", "play", "reveal"]) $(s).classList.add("hidden");
+  $("player").classList.remove("hidden");
+  $("topchips").innerHTML = "";
+  $("title").textContent = "Your hand";
+  $("sub").textContent = "21 card table";
+  $("pRound").textContent = `Round ${d.round}`;
+  $("pName").textContent = d.name;
+  $("pHand").innerHTML = handRow(d.hand, true, d.hand.length - 1);
+  const t = total(d.hand);
+  $("pTot").textContent = t;
+  $("pStat").textContent = t > 21 ? "Bust, over 21" : t === 21 ? "Exactly 21!" : `${d.hand.length} card${d.hand.length > 1 ? "s" : ""}, closest to 21 wins`;
+  $("pAsk").innerHTML = d.admin && t < 21
+    ? `<div class="row"><a class="btn" href="https://wa.me/${esc(d.admin)}?text=${encodeURIComponent(`${d.name}: one more card please`)}" target="_blank" rel="noopener">Ask the admin for a card</a>
+       <a class="btn ghost" href="https://wa.me/${esc(d.admin)}?text=${encodeURIComponent(`${d.name}: I stand`)}" target="_blank" rel="noopener">I'll stand</a></div>`
+    : "";
+}
+
+/* ---------- admin state ---------- */
+let S = null, hist = [], count = 4, hideMine = false;
+const draft = [{ name: "Me", phone: "" }];
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ S, hist: hist.slice(-30), draft })); } catch (e) {} }
+function load() {
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (o) { S = o.S; hist = o.hist || []; if (o.draft) draft.splice(0, draft.length, ...o.draft); count = Math.max(2, draft.length); }
+  } catch (e) {}
+}
+function snap() { hist.push(JSON.stringify(S)); if (hist.length > 30) hist.shift(); }
+function undo() { if (hist.length) { S = JSON.parse(hist.pop()); save(); render(); } }
+
+function newDeck() {
+  const d = [...Array(54).keys()];
+  for (let i = d.length - 1; i > 0; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; }
+  return d;
+}
+function startRound(players, round) {
+  const deck = newDeck();
+  players = players.map(p => ({ name: p.name, phone: p.phone, hand: [deck.pop()], stood: false, unsent: true }));
+  players[0].unsent = false;
+  S = { phase: "play", players, deck, round, turn: 0 };
+  // Turns go clockwise starting left of the dealer; the dealer (seat 1) plays last.
+  S.turn = players.length > 1 ? 1 : 0;
+  autoStand();
+  save(); render();
+}
+function order() { const n = S.players.length; return [...Array(n).keys()].map(i => (i + 1) % n); }
+function nextTurn() {
+  const ord = order(), start = ord.indexOf(S.turn);
+  for (let k = 1; k <= ord.length; k++) {
+    const i = ord[(start + k) % ord.length];
+    if (!S.players[i].stood) { S.turn = i; return; }
+  }
+  S.turn = -1;
+}
+function autoStand() {
+  for (const p of S.players) if (total(p.hand) >= 21) p.stood = true;
+  if (S.players[S.turn] && S.players[S.turn].stood) nextTurn();
+  if (S.players.every(p => p.stood)) S.turn = -1;
+}
+function giveCard() {
+  if (!S.deck.length) return;
+  snap();
+  const p = S.players[S.turn];
+  p.hand.push(S.deck.pop());
+  if (S.turn !== 0) p.unsent = true;
+  if (total(p.hand) >= 21) { p.stood = true; nextTurn(); }
+  save(); render();
+}
+function stand() { snap(); S.players[S.turn].stood = true; nextTurn(); save(); render(); }
+function reveal() { snap(); S.phase = "reveal"; save(); render(); }
+
+/* ---------- admin render ---------- */
+function status(p, i) {
+  const t = total(p.hand);
+  if (t > 21) return `<span class="st bust">Bust</span>`;
+  if (i === S.turn) return `<span class="st go">Their turn</span>`;
+  if (p.stood) return `<span class="st stood">${t === 21 ? "21, standing" : "Standing"}</span>`;
+  return `<span class="st stood">Waiting</span>`;
+}
+function renderSetup() {
+  while (draft.length < count) draft.push({ name: "", phone: "" });
+  $("count").textContent = count;
+  $("seats").innerHTML = draft.slice(0, count).map((p, i) => `
+    <div class="seat-in"><span class="mute">${i + 1}</span>
+      <input data-i="${i}" data-f="name" placeholder="${i === 0 ? "You (admin)" : "Player " + (i + 1)}" value="${esc(p.name)}" maxlength="20" aria-label="Seat ${i + 1} name">
+      <input data-i="${i}" data-f="phone" inputmode="tel" placeholder="WhatsApp number${i === 0 ? " (so players can message you)" : ""}" value="${esc(p.phone)}" aria-label="Seat ${i + 1} WhatsApp number">
+    </div>`).join("");
+}
+function renderPlay() {
+  const ps = S.players;
+  // Turn box
+  if (S.turn === -1) {
+    $("turnbox").innerHTML = `<div class="who">Everyone is done</div><div class="mute">All players are standing or bust.</div><div class="row"><button id="doReveal">Reveal hands and winner</button></div>`;
+  } else {
+    const p = ps[S.turn], mine = S.turn === 0;
+    $("turnbox").innerHTML = `<div class="mute small">Seat ${S.turn + 1} of ${ps.length}${mine ? ", that's you" : ""}</div>
+      <div class="who">${mine ? "Your turn" : esc(p.name) + "'s turn"}</div>
+      <div class="mute">${mine ? `Your total is ${total(p.hand)}.` : `Did ${esc(p.name)} ask for another card?`}</div>
+      <div class="row"><button id="hit" ${S.deck.length ? "" : "disabled"}>${mine ? "Take a card" : "Give " + esc(p.name) + " a card"}</button>
+      <button class="ghost" id="stand">${mine ? "I stand" : esc(p.name) + " stands"}</button></div>
+      ${S.deck.length ? "" : `<div class="mute small">The deck is empty.</div>`}`;
+  }
+  // My hand
+  const me = ps[0];
+  $("mine").innerHTML = hideMine
+    ? `${handRow(me.hand, false)}<div class="mute small" style="margin-top:8px">Hidden. Tap "Show my cards" to look.</div>`
+    : `${handRow(me.hand, true, me.hand.length - 1)}<div style="margin-top:8px"><b>${total(me.hand)}</b> ${status(me, 0)}</div>`;
+  $("hideMine").textContent = hideMine ? "Show my cards" : "Hide my cards";
+  // Table
+  $("table").innerHTML = order().map(i => {
+    const p = ps[i];
+    const send = i === 0 ? "" : `<a class="btn ${p.unsent ? "send unsent" : "ghost send"}" data-send="${i}" href="${esc(waLink(p, S))}" target="_blank" rel="noopener">${p.unsent ? "Send on WhatsApp" : "Resend"}</a>`;
+    return `<div class="seat ${i === S.turn ? "now" : ""}">
+      <div><span class="nm">${esc(p.name)}</span> <span class="mute small">seat ${i + 1}</span> ${status(p, i)}
+        ${handRow(p.hand, false)}<div class="mute small" style="margin-top:6px">${p.hand.length} card${p.hand.length > 1 ? "s" : ""}${p.unsent ? ", not sent yet" : ""}</div></div>
+      <div>${send}</div></div>`;
+  }).join("");
+}
+function renderReveal() {
+  const ps = S.players, tots = ps.map(p => total(p.hand));
+  const ok = tots.filter(t => t <= 21), best = ok.length ? Math.max(...ok) : null;
+  const winners = ps.filter((p, i) => tots[i] === best);
+  $("winner").textContent = best === null ? "Everyone went bust" : winners.length > 1 ? "It's a tie" : `${winners[0].name} wins`;
+  $("winsub").textContent = best === null ? "No winner this round." : winners.length > 1 ? `${winners.map(w => w.name).join(" and ")} share it with ${best}.` : `With ${best}${best === 21 ? ", a perfect 21" : ""}.`;
+  $("results").innerHTML = `<h2>All hands</h2>` + order().map(i => {
+    const p = ps[i], t = tots[i], w = t === best;
+    return `<div class="res"><div class="row" style="justify-content:space-between"><b class="${w ? "win" : ""}">${esc(p.name)}${w ? " — winner" : ""}</b>
+      <span class="tot ${w ? "win" : ""}">${t}${t > 21 ? " <span class='small mute'>bust</span>" : ""}</span></div>${handRow(p.hand, true)}</div>`;
+  }).join("");
+}
+function render() {
+  if (location.hash.startsWith("#h-")) { const d = decodeHand(location.hash.slice(1)); if (d) return showPlayer(d); }
+  $("player").classList.add("hidden");
+  const phase = S ? S.phase : "setup";
+  for (const s of ["setup", "play", "reveal"]) $(s).classList.toggle("hidden", s !== phase);
+  $("title").textContent = "21 card table";
+  $("topchips").innerHTML = S && phase !== "setup" ? `<span class="chip">Round ${S.round}</span><span class="chip">${S.deck.length} left in deck</span>` : "";
+  if (phase === "setup") renderSetup(); else if (phase === "play") renderPlay(); else renderReveal();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.f) { draft[+t.dataset.i][t.dataset.f] = t.value; save(); }
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a");
+  if (!t) return;
+  const id = t.id;
+  if (t.dataset.send) { S.players[+t.dataset.send].unsent = false; save(); setTimeout(render, 400); return; }
+  if (id === "minus" && count > 2) { count--; draft.length = Math.max(count, 1); save(); renderSetup(); }
+  if (id === "plus" && count < 10) { count++; renderSetup(); }
+  if (id === "start") {
+    const ps = draft.slice(0, count).map((p, i) => ({ name: (p.name || "").trim() || (i === 0 ? "Me" : "Player " + (i + 1)), phone: p.phone }));
+    hist = []; startRound(ps, 1);
+  }
+  if (id === "hit") giveCard();
+  if (id === "stand") stand();
+  if (id === "doReveal" || id === "revealNow") reveal();
+  if (id === "undo" || id === "undo2") undo();
+  if (id === "hideMine") { hideMine = !hideMine; renderPlay(); }
+  if (id === "again") { hist = []; startRound(S.players, S.round + 1); }
+  if (id === "newGame" || id === "newGame2") { snap(); S = null; save(); render(); }
+});
+window.addEventListener("hashchange", render);
+load();
+render();
+}
+</script>
+</body>
+</html>
